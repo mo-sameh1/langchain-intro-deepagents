@@ -9,7 +9,10 @@
     "module_02_filesystem": "./src/langchain_intro_deepagents/studio.py:module_02_filesystem",
     "module_02_eval": "./src/langchain_intro_deepagents/studio.py:module_02_eval",
     "module_02_interpreter": "./src/langchain_intro_deepagents/studio.py:module_02_interpreter",
-    "module_02_local_shell": "./src/langchain_intro_deepagents/studio.py:module_02_local_shell"
+    "module_02_local_shell": "./src/langchain_intro_deepagents/studio.py:module_02_local_shell",
+    "module_03_summarization": "./src/langchain_intro_deepagents/studio.py:module_03_summarization",
+    "module_03_skills": "./src/langchain_intro_deepagents/studio.py:module_03_skills",
+    "module_03_memory": "./src/langchain_intro_deepagents/studio.py:module_03_memory"
   },
   "env": ".env"
 }

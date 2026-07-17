@@ -30,6 +30,7 @@ dependencies = [
 deepagents-check-setup = "langchain_intro_deepagents.check_setup:main"
 deepagents-m1 = "langchain_intro_deepagents.module_01.cli:main"
 deepagents-m2 = "langchain_intro_deepagents.module_02.cli:main"
+deepagents-m3 = "langchain_intro_deepagents.module_03.cli:main"
 
 [dependency-groups]
 dev = [

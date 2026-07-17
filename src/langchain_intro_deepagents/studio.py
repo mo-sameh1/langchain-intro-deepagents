@@ -9,6 +9,9 @@ from langchain_intro_deepagents.module_02.interpreter import (
     create_interpreter_agent,
 )
 from langchain_intro_deepagents.module_02.local_shell import create_local_shell_agent
+from langchain_intro_deepagents.module_03.memory import create_memory_agent
+from langchain_intro_deepagents.module_03.skills_demo import create_skills_agent
+from langchain_intro_deepagents.module_03.summarization import create_summarization_agent
 
 module_01_basic = create_basic_agent()
 module_01_prompt = create_prompt_agent()
@@ -23,3 +26,7 @@ module_02_interpreter = create_interpreter_agent()
 # LocalShellBackend executes commands on the host. Keep this Studio graph for
 # controlled local demos only.
 module_02_local_shell = create_local_shell_agent()
+
+module_03_summarization = create_summarization_agent(include_checkpointer=False)
+module_03_skills = create_skills_agent()
+module_03_memory = create_memory_agent(seed=False)
