@@ -49,19 +49,48 @@ def _tool_message_contents(messages: Sequence[BaseMessage]) -> list[str]:
     return contents
 
 
+def create_hitl_agent(*, include_checkpointer: bool = True) -> Any:
+    """Create the approval-style human-in-the-loop agent."""
+
+    kwargs: dict[str, Any] = {}
+    if include_checkpointer:
+        kwargs["checkpointer"] = MemorySaver()
+
+    return create_deep_agent(
+        model=get_chat_model(),
+        tools=[send_email],
+        system_prompt=EMAIL_PROMPT,
+        interrupt_on={"send_email": True},
+        **kwargs,
+    )
+
+
+def create_hitl_respond_agent(*, include_checkpointer: bool = True) -> Any:
+    """Create the respond-style human-in-the-loop agent."""
+
+    kwargs: dict[str, Any] = {}
+    if include_checkpointer:
+        kwargs["checkpointer"] = MemorySaver()
+
+    return create_deep_agent(
+        model=get_chat_model(),
+        tools=[ask_user, send_email],
+        system_prompt=EMAIL_RESPOND_PROMPT,
+        interrupt_on={
+            "ask_user": {"allowed_decisions": ["respond"]},
+            "send_email": {"allowed_decisions": ["approve", "edit", "reject"]},
+        },
+        **kwargs,
+    )
+
+
 def run_hitl(
     decision: Literal["approve", "reject", "edit"] = "approve",
     edited_body: str | None = None,
 ) -> str:
     """Run the approval-style human-in-the-loop lesson."""
 
-    agent = create_deep_agent(
-        model=get_chat_model(),
-        tools=[send_email],
-        system_prompt=EMAIL_PROMPT,
-        interrupt_on={"send_email": True},
-        checkpointer=MemorySaver(),
-    )
+    agent = create_hitl_agent()
     config: RunnableConfig = {"configurable": {"thread_id": "m1-hitl-demo"}}
     result = agent.invoke(
         {
@@ -110,16 +139,7 @@ def run_hitl(
 def run_hitl_respond(choice: str = "ask for a short extension") -> str:
     """Run the respond-style human-in-the-loop lesson."""
 
-    agent = create_deep_agent(
-        model=get_chat_model(),
-        tools=[ask_user, send_email],
-        system_prompt=EMAIL_RESPOND_PROMPT,
-        interrupt_on={
-            "ask_user": {"allowed_decisions": ["respond"]},
-            "send_email": {"allowed_decisions": ["approve", "edit", "reject"]},
-        },
-        checkpointer=MemorySaver(),
-    )
+    agent = create_hitl_respond_agent()
     config: RunnableConfig = {"configurable": {"thread_id": "m1-hitl-respond-demo"}}
     result = agent.invoke(
         {

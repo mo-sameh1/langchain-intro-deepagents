@@ -37,3 +37,27 @@ uv run deepagents-m2 interpreter
 The `graph` commands render the actual compiled LangGraph graph as PNG files under
 `artifacts/` and open them with the desktop viewer when available. Use `--no-open`
 to generate the PNG without opening it.
+
+## LangSmith Studio
+
+This repo exposes selected course agents to LangSmith Studio through `langgraph.json`.
+
+```bash
+uv run langgraph validate
+uv run langgraph dev
+```
+
+Studio graphs:
+
+- `module_01_basic`
+- `module_01_prompt`
+- `module_01_sql_tools`
+- `module_01_hitl`
+- `module_01_hitl_respond`
+- `module_02_filesystem`
+- `module_02_eval`
+- `module_02_interpreter`
+- `module_02_local_shell`
+
+`module_02_local_shell` runs shell commands on the host through `LocalShellBackend`.
+Use it only for controlled local demos.

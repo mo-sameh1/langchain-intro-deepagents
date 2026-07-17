@@ -10,6 +10,8 @@ from langchain_intro_deepagents.module_01.basic import (
 from langchain_intro_deepagents.module_01.common import last_message_content, print_messages
 from langchain_intro_deepagents.module_01.hitl import (
     ask_user,
+    create_hitl_agent,
+    create_hitl_respond_agent,
     run_hitl,
     run_hitl_respond,
     send_email,
@@ -21,6 +23,8 @@ from langchain_intro_deepagents.module_01.sql import create_sql_agent, read_sql,
 __all__ = [
     "ask_user",
     "create_basic_agent",
+    "create_hitl_agent",
+    "create_hitl_respond_agent",
     "create_mcp_agent",
     "create_prompt_agent",
     "create_sql_agent",

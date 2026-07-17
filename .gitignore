@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .pyright/
+.langgraph_api/
 *.py[cod]
 *.egg-info/
 dist/

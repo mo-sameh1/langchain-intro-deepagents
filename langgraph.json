@@ -1,0 +1,15 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "module_01_basic": "./src/langchain_intro_deepagents/studio.py:module_01_basic",
+    "module_01_prompt": "./src/langchain_intro_deepagents/studio.py:module_01_prompt",
+    "module_01_sql_tools": "./src/langchain_intro_deepagents/studio.py:module_01_sql_tools",
+    "module_01_hitl": "./src/langchain_intro_deepagents/studio.py:module_01_hitl",
+    "module_01_hitl_respond": "./src/langchain_intro_deepagents/studio.py:module_01_hitl_respond",
+    "module_02_filesystem": "./src/langchain_intro_deepagents/studio.py:module_02_filesystem",
+    "module_02_eval": "./src/langchain_intro_deepagents/studio.py:module_02_eval",
+    "module_02_interpreter": "./src/langchain_intro_deepagents/studio.py:module_02_interpreter",
+    "module_02_local_shell": "./src/langchain_intro_deepagents/studio.py:module_02_local_shell"
+  },
+  "env": ".env"
+}
