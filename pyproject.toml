@@ -1,0 +1,68 @@
+[project]
+name = "langchain-intro-deepagents"
+version = "0.1.0"
+description = "Demo-first local Python workspace for LangChain Academy Deep Agents."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "deepagents>=0.5.9",
+  "deepagents-code",
+  "langchain>=1.0,<2",
+  "langchain-community>=0.4.2",
+  "langchain-core>=1.0,<2",
+  "langchain-groq>=1.1.3",
+  "langchain-mcp-adapters>=0.3.0",
+  "langchain-ollama>=1.1.0,<2",
+  "langchain-quickjs",
+  "langgraph>=1.0,<2",
+  "langgraph-cli[inmem]>=0.4.31",
+  "langgraph-sdk>=0.4.2",
+  "langsmith[sandbox]>=0.10.2",
+  "matplotlib>=3.10",
+  "nh3",
+  "pydantic-settings>=2.10,<3",
+  "python-dotenv>=1.1,<2",
+  "questionary>=2.0.0",
+  "tavily-python>=0.7.26",
+]
+
+[project.scripts]
+deepagents-check-setup = "langchain_intro_deepagents.check_setup:main"
+deepagents-m1 = "langchain_intro_deepagents.module_01.cli:main"
+deepagents-m2 = "langchain_intro_deepagents.module_02.cli:main"
+
+[dependency-groups]
+dev = [
+  "ipykernel>=6.30,<8",
+  "jupyterlab>=4.4,<5",
+  "pyright>=1.1.400,<2",
+  "pytest>=8.4,<10",
+  "ruff>=0.12,<1",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_intro_deepagents"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.format]
+docstring-code-format = true
