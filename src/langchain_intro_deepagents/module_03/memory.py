@@ -124,7 +124,7 @@ def run_memory() -> str:
             last_message_content(first),
             "--- Question 2 ---",
             last_message_content(second),
-            "--- AGENTS.md after write ---",
+            "--- Store-backed /memories/AGENTS.md after write ---",
             str(memory_content),
         ]
     )
