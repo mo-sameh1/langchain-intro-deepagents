@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 from typing import Any
 
-from langchain_intro_deepagents.graphing import print_architecture
+from langchain_intro_deepagents.graphing import module_02_visual, open_visual
 from langchain_intro_deepagents.module_02.agents import (
-    module_graph,
     run_eval,
     run_filesystem,
     run_interpreter,
@@ -28,8 +28,12 @@ def _print_error(exc: Exception) -> int:
     return 1
 
 
-def graph(_: argparse.Namespace) -> int:
-    print_architecture("Module 2 Deep Agent Environments Architecture", module_graph())
+def graph(args: argparse.Namespace) -> int:
+    path = module_02_visual(Path.cwd() / "artifacts")
+    print(f"Visual graph written to: {path}")
+    if not args.no_open:
+        opened = open_visual(path)
+        print("Opened visual graph." if opened else "Could not open visual graph automatically.")
     return 0
 
 
@@ -80,7 +84,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    subparsers.add_parser("graph", help="Print Module 2 architecture").set_defaults(func=graph)
+    graph_parser = subparsers.add_parser("graph", help="Open Module 2 architecture visual")
+    graph_parser.add_argument("--no-open", action="store_true", help="Write SVG without opening it")
+    graph_parser.set_defaults(func=graph)
     subparsers.add_parser("filesystem", help="Run filesystem backend demo").set_defaults(
         func=filesystem
     )

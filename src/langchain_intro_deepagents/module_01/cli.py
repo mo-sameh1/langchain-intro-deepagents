@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 from typing import Any
 
-from langchain_intro_deepagents.graphing import print_architecture
+from langchain_intro_deepagents.graphing import module_01_visual, open_visual
 from langchain_intro_deepagents.module_01.agents import (
-    module_graph,
     run_basic,
     run_hitl,
     run_hitl_respond,
@@ -29,8 +29,12 @@ def _print_result(value: Any) -> int:
     return 0
 
 
-def graph(_: argparse.Namespace) -> int:
-    print_architecture("Module 1 Deep Agents Architecture", module_graph())
+def graph(args: argparse.Namespace) -> int:
+    path = module_01_visual(Path.cwd() / "artifacts")
+    print(f"Visual graph written to: {path}")
+    if not args.no_open:
+        opened = open_visual(path)
+        print("Opened visual graph." if opened else "Could not open visual graph automatically.")
     return 0
 
 
@@ -68,7 +72,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    subparsers.add_parser("graph", help="Print Module 1 architecture").set_defaults(func=graph)
+    graph_parser = subparsers.add_parser("graph", help="Open Module 1 architecture visual")
+    graph_parser.add_argument("--no-open", action="store_true", help="Write SVG without opening it")
+    graph_parser.set_defaults(func=graph)
 
     basic_parser = subparsers.add_parser("basic", help="Run the smallest Deep Agent")
     basic_parser.add_argument("--question", default="What is an LLM?")
