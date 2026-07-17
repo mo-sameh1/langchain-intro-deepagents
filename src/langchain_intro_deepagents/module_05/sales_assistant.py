@@ -29,7 +29,10 @@ from langchain_intro_deepagents.settings import get_settings
 SYSTEM_PROMPT = (
     "You are a sales assistant for Jane Peacock, a Sales Support Agent at "
     "Chinook, an online music distributor. Follow your operating manual loaded "
-    "from memory and use the matching playbook from /skills/ for each task."
+    "from memory and use the matching playbook from /skills/ for each task. "
+    "When you need a specialist, delegate with the task tool and set "
+    "subagent_type to chinook-analyst, inbox-manager, quote-reviewer, or "
+    "genre-researcher. Never call a specialist name as if it were a tool."
 )
 
 
@@ -113,7 +116,8 @@ def run_sql_check() -> str:
     """Ask the assistant to query the database through the analyst."""
 
     return run_sales_prompt(
-        "How many tracks are in the Chinook database? Answer with the number only.",
+        "Use the task tool to ask the chinook-analyst: how many tracks are in "
+        "the Chinook database? Answer with the number only.",
         include_interrupts=False,
     )
 

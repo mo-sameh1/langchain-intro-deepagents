@@ -45,6 +45,8 @@ def graph(args: argparse.Namespace) -> int:
 def newsletter(args: argparse.Namespace) -> int:
     if args.groq:
         os.environ["MODEL_PROVIDER"] = "groq"
+        if args.groq_model:
+            os.environ["GROQ_MODEL"] = args.groq_model
         os.environ["GROQ_MAX_TOKENS"] = str(args.groq_max_tokens)
         get_settings.cache_clear()
     try:
@@ -108,6 +110,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=700,
         help="Per-response Groq output cap when --groq is used",
+    )
+    newsletter_parser.add_argument(
+        "--groq-model",
+        default=None,
+        help="Groq model override for this command only",
     )
     newsletter_parser.set_defaults(func=newsletter)
     open_parser = subparsers.add_parser(

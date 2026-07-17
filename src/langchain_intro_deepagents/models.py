@@ -32,4 +32,6 @@ def get_chat_model(settings: Settings | None = None) -> BaseChatModel:
         model=resolved.groq_model,
         temperature=resolved.groq_temperature,
         max_tokens=resolved.groq_max_tokens,
+        timeout=resolved.groq_timeout,
+        max_retries=resolved.groq_max_retries,
     )

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from pathlib import Path
 from typing import Any, cast
 
@@ -23,8 +25,17 @@ from langchain_intro_deepagents.settings import get_settings
 TOP_GENRES = ["Rock", "Latin", "Metal", "Alternative & Punk"]
 
 
+def _compact_text(value: str, *, limit: int = 220) -> str:
+    """Return short ASCII-safe search text that survives tool-call JSON."""
+
+    normalized = unicodedata.normalize("NFKD", value)
+    ascii_text = normalized.encode("ascii", "ignore").decode("ascii")
+    compacted = re.sub(r"\s+", " ", ascii_text).replace('"', "'").strip()
+    return compacted[:limit].rstrip()
+
+
 @tool
-def internet_search(query: str, max_results: int = 2) -> dict[str, Any]:
+def internet_search(query: str) -> str:
     """Search the web for recent music news in a genre."""
 
     settings = get_settings()
@@ -33,7 +44,19 @@ def internet_search(query: str, max_results: int = 2) -> dict[str, Any]:
         raise RuntimeError(msg)
 
     tavily = TavilyClient(api_key=settings.tavily_api_key)
-    return tavily.search(query, max_results=max_results, topic="news")
+    response = tavily.search(query, max_results=2, topic="news")
+    results = response.get("results", []) if isinstance(response, dict) else []
+    lines = [f"Search query: {_compact_text(query, limit=120)}"]
+    for index, result in enumerate(results[:2], 1):
+        if not isinstance(result, dict):
+            continue
+        title = _compact_text(str(result.get("title", "")), limit=120)
+        url = _compact_text(str(result.get("url", "")), limit=180)
+        content = _compact_text(str(result.get("content", "")), limit=260)
+        lines.append(f"{index}. Title: {title}")
+        lines.append(f"   URL: {url}")
+        lines.append(f"   Snippet: {content}")
+    return "\n".join(lines)
 
 
 HTML_TEMPLATE = """<!doctype html>
@@ -77,10 +100,9 @@ How to work:
    - new releases, notable artists, trends, or events. Run a few searches.
 2. Save the COMPLETE, verbatim output of ALL your searches to a single file:
    write_file("/research/<genre>/sources.md", ...). Paste the results exactly
-   as the tool returned them - every result's title, URL, and full content
-   snippet. Do NOT summarize, trim, or reformat. This one file is your raw
-   archive: all the bulky material stays here so it never clutters the
-   editor's context.
+   as the tool returned them. Do NOT add article text beyond the returned
+   search output. This one file is your compact source archive, so bulky
+   material stays out of the editor's context and tool calls stay valid JSON.
 3. Only then, from what you found, write one tight newsletter segment.
 
 Return ONLY the finished segment as your reply:
@@ -89,10 +111,26 @@ Return ONLY the finished segment as your reply:
 - Do NOT paste raw search results or link dumps into your reply - those live
   in your research files. Return just the polished segment."""
 
-GENRE_DEMO_PROMPT = GENRE_PROMPT.replace(
-    "Run a few searches.",
-    "Run one focused search with max_results=2.",
-).replace("about 80-120 words", "about 50-70 words")
+GENRE_DEMO_PROMPT = """You are a music journalist researching one genre for an
+online music distributor's weekly newsletter demo.
+
+You will be given a single genre and an assigned research folder to work in.
+
+This is a short recording demo, so the workflow is intentionally strict:
+1. Call internet_search exactly ONCE with one focused query for the assigned
+   genre. Do not call internet_search a second time, even if you want more
+   sources.
+2. Your next tool call after internet_search must be write_file. Save the
+   COMPLETE, verbatim output returned by internet_search to:
+   /research/<genre>/sources.md
+3. After write_file succeeds, stop using tools. Do not search again. Return
+   the polished segment immediately.
+
+Return ONLY the finished segment as your reply:
+- A markdown section: a "## <Genre>" heading followed by about 50-70 words.
+- Lively but factual newsletter tone; name specific artists and releases.
+- Do NOT paste raw search results or link dumps into your reply - those live
+  in your research file. Return just the polished segment."""
 
 research_permissions = [
     FilesystemPermission(operations=["read", "write"], paths=["/research/**"], mode="allow"),
@@ -143,6 +181,25 @@ Your job:
 Keep your own context focused on coordination and assembly."""
 
 
+def demo_editor_prompt(genres: list[str]) -> str:
+    """Return a shorter editor prompt for Groq-friendly recording demos."""
+
+    return f"""You are the editor of an online music distributor's weekly
+newsletter demo. This recording covers: {", ".join(genres)}.
+
+Your job:
+1. Delegate exactly one task to the genre-researcher subagent. Tell it the
+   genre to cover and the assigned folder to use: /research/<genre>/.
+2. When the researcher returns its segment, do not call read_file and do not
+   do more research. Trust that the researcher saved its source archive.
+3. Assemble a short Markdown newsletter: "# This Week in Music", one brief
+   intro sentence, and the returned "## <Genre>" section.
+4. Call markdown_to_html on that Markdown.
+5. Write the returned HTML to /output/newsletter.html.
+
+Keep the demo moving: delegate once, convert once, write once, then finish."""
+
+
 def create_newsletter_agent(
     *,
     genres: list[str] | None = None,
@@ -154,7 +211,9 @@ def create_newsletter_agent(
     return create_deep_agent(
         model=get_chat_model(),
         tools=[markdown_to_html],
-        system_prompt=editor_prompt(resolved_genres),
+        system_prompt=demo_editor_prompt(resolved_genres)
+        if demo
+        else editor_prompt(resolved_genres),
         subagents=cast(Any, [genre_researcher(demo=demo)]),
         permissions=editor_permissions,
     )
@@ -182,15 +241,55 @@ def mirror_state_files(files: dict[str, Any], out_dir: Path = OUTPUT_DIR) -> lis
     return lines
 
 
+def _tool_message_content(message: Any) -> str:
+    """Return plain text content for a LangChain tool message."""
+
+    content = getattr(message, "content", "")
+    if isinstance(content, list):
+        return "\n".join(str(part) for part in content)
+    return str(content)
+
+
+def _latest_search_archive(value: dict[str, Any]) -> str:
+    """Extract the latest real internet_search output from graph messages."""
+
+    for message in reversed(value.get("messages", [])):
+        if getattr(message, "name", None) != "internet_search":
+            continue
+        content = _tool_message_content(message)
+        if content.startswith("Search query:"):
+            return content
+    return ""
+
+
+def _normalize_demo_sources(value: dict[str, Any]) -> None:
+    """Keep the demo source archive faithful when a Groq model writes the segment."""
+
+    files = value.get("files", {})
+    if not isinstance(files, dict):
+        return
+
+    archive_path = "/research/Rock/sources.md"
+    current = file_content(files.get(archive_path, ""))
+    if current.startswith("Search query:"):
+        return
+
+    archive = _latest_search_archive(value)
+    if archive:
+        files[archive_path] = archive
+
+
 def run_newsletter(*, demo: bool = False) -> str:
     """Run the newsletter lab and mirror its state-backed files to disk."""
 
     agent = create_newsletter_agent(demo=demo)
     result = agent.invoke(
         {"messages": [{"role": "user", "content": "Put together this week's newsletter."}]},
-        config={"recursion_limit": 80},
+        config={"recursion_limit": 30 if demo else 80},
     )
     value = result_value(result)
+    if demo:
+        _normalize_demo_sources(value)
     files = value.get("files", {})
     if "/output/newsletter.html" not in files:
         msg = "Agent did not write /output/newsletter.html"

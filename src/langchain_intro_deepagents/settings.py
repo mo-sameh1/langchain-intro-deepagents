@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     groq_model: str = "openai/gpt-oss-120b"
     groq_temperature: float = Field(default=0.0, ge=0.0, le=2.0)
     groq_max_tokens: int = Field(default=2048, ge=128)
+    groq_timeout: float = Field(default=60.0, ge=5.0)
+    groq_max_retries: int = Field(default=1, ge=0)
 
     langsmith_tracing: bool = False
     langchain_tracing_v2: bool = False
