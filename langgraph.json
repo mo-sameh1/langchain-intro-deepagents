@@ -12,7 +12,9 @@
     "module_02_local_shell": "./src/langchain_intro_deepagents/studio.py:module_02_local_shell",
     "module_03_summarization": "./src/langchain_intro_deepagents/studio.py:module_03_summarization",
     "module_03_skills": "./src/langchain_intro_deepagents/studio.py:module_03_skills",
-    "module_03_memory": "./src/langchain_intro_deepagents/studio.py:module_03_memory"
+    "module_03_memory": "./src/langchain_intro_deepagents/studio.py:module_03_memory",
+    "module_04_newsletter": "./src/langchain_intro_deepagents/studio.py:module_04_newsletter",
+    "module_04_dynamic": "./src/langchain_intro_deepagents/studio.py:module_04_dynamic"
   },
   "env": ".env"
 }

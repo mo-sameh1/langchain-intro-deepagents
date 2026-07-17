@@ -18,6 +18,7 @@ dependencies = [
   "langgraph-cli[inmem]>=0.4.31",
   "langgraph-sdk>=0.4.2",
   "langsmith[sandbox]>=0.10.2",
+  "markdown>=3.8",
   "matplotlib>=3.10",
   "nh3",
   "pydantic-settings>=2.10,<3",
@@ -31,6 +32,7 @@ deepagents-check-setup = "langchain_intro_deepagents.check_setup:main"
 deepagents-m1 = "langchain_intro_deepagents.module_01.cli:main"
 deepagents-m2 = "langchain_intro_deepagents.module_02.cli:main"
 deepagents-m3 = "langchain_intro_deepagents.module_03.cli:main"
+deepagents-m4 = "langchain_intro_deepagents.module_04.cli:main"
 
 [dependency-groups]
 dev = [

@@ -38,6 +38,12 @@ uv run deepagents-m3 summarization
 uv run deepagents-m3 skills
 uv run deepagents-m3 skills --example pitch
 uv run deepagents-m3 memory
+
+uv run deepagents-m4 graph
+uv run deepagents-m4 newsletter
+uv run deepagents-m4 open-newsletter
+uv run deepagents-m4 async
+uv run deepagents-m4 dynamic
 ```
 
 The `graph` commands render the actual compiled LangGraph graph as PNG files under
@@ -67,6 +73,8 @@ Studio graphs:
 - `module_03_summarization`
 - `module_03_skills`
 - `module_03_memory`
+- `module_04_newsletter`
+- `module_04_dynamic`
 
 `module_02_local_shell` runs shell commands on the host through `LocalShellBackend`.
 Use it only for controlled local demos.
