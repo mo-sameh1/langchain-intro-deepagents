@@ -44,6 +44,16 @@ uv run deepagents-m4 newsletter
 uv run deepagents-m4 open-newsletter
 uv run deepagents-m4 async
 uv run deepagents-m4 dynamic
+
+uv run deepagents-m5 graph
+uv run deepagents-m5 hello
+uv run deepagents-m5 diagnostic
+uv run deepagents-m5 memory
+uv run deepagents-m5 sql
+uv run deepagents-m5 territory
+uv run deepagents-m5 rfq-read
+uv run deepagents-m5-mail-server
+uv run deepagents-m5-send-to-inbox --reset
 ```
 
 The `graph` commands render the actual compiled LangGraph graph as PNG files under
@@ -75,6 +85,8 @@ Studio graphs:
 - `module_03_memory`
 - `module_04_newsletter`
 - `module_04_dynamic`
+- `module_05_hello`
+- `module_05_sales_assistant`
 
 `module_02_local_shell` runs shell commands on the host through `LocalShellBackend`.
 Use it only for controlled local demos.

@@ -14,7 +14,9 @@
     "module_03_skills": "./src/langchain_intro_deepagents/studio.py:module_03_skills",
     "module_03_memory": "./src/langchain_intro_deepagents/studio.py:module_03_memory",
     "module_04_newsletter": "./src/langchain_intro_deepagents/studio.py:module_04_newsletter",
-    "module_04_dynamic": "./src/langchain_intro_deepagents/studio.py:module_04_dynamic"
+    "module_04_dynamic": "./src/langchain_intro_deepagents/studio.py:module_04_dynamic",
+    "module_05_hello": "./src/langchain_intro_deepagents/studio.py:module_05_hello",
+    "module_05_sales_assistant": "./src/langchain_intro_deepagents/studio.py:module_05_sales_assistant"
   },
   "env": ".env"
 }

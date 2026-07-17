@@ -14,6 +14,8 @@ from langchain_intro_deepagents.module_03.skills_demo import create_skills_agent
 from langchain_intro_deepagents.module_03.summarization import create_summarization_agent
 from langchain_intro_deepagents.module_04.concepts import create_dynamic_agent
 from langchain_intro_deepagents.module_04.newsletter import create_newsletter_agent
+from langchain_intro_deepagents.module_05.hello import create_hello_agent
+from langchain_intro_deepagents.module_05.sales_assistant import create_sales_assistant_agent
 
 module_01_basic = create_basic_agent()
 module_01_prompt = create_prompt_agent()
@@ -35,3 +37,6 @@ module_03_memory = create_memory_agent(seed=False)
 
 module_04_newsletter = create_newsletter_agent()
 module_04_dynamic = create_dynamic_agent()
+
+module_05_hello = create_hello_agent()
+module_05_sales_assistant = create_sales_assistant_agent(include_interrupts=False)

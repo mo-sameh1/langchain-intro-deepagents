@@ -33,6 +33,9 @@ deepagents-m1 = "langchain_intro_deepagents.module_01.cli:main"
 deepagents-m2 = "langchain_intro_deepagents.module_02.cli:main"
 deepagents-m3 = "langchain_intro_deepagents.module_03.cli:main"
 deepagents-m4 = "langchain_intro_deepagents.module_04.cli:main"
+deepagents-m5 = "langchain_intro_deepagents.module_05.cli:main"
+deepagents-m5-mail-server = "langchain_intro_deepagents.module_05.mcp.mock_mail_server:main"
+deepagents-m5-send-to-inbox = "langchain_intro_deepagents.module_05.mcp.send_to_inbox:main"
 
 [dependency-groups]
 dev = [
