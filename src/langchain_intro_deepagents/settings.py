@@ -20,7 +20,7 @@ class Settings(BaseSettings):
 
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "langgraph-coder"
-    ollama_num_ctx: int = Field(default=8192, ge=4096)
+    ollama_num_ctx: int = Field(default=32768, ge=4096)
     ollama_num_gpu: int = Field(default=32, ge=0)
     ollama_temperature: float = Field(default=0.2, ge=0.0, le=2.0)
     ollama_keep_alive: str = "10m"

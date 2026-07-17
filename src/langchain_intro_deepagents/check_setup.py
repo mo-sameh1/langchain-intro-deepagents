@@ -114,9 +114,9 @@ def run_checks(settings: Settings) -> list[CheckResult]:
     results.extend(
         [
             CheckResult(
-                "langsmith tracing",
-                "OK" if settings.langsmith_api_key else "WARN",
-                "API key configured"
+                "langsmith sandbox",
+                "WARN" if settings.langsmith_api_key else "WARN",
+                "API key configured; sandbox creation must be verified with deepagents-m2 sandbox"
                 if settings.langsmith_api_key
                 else "missing LANGSMITH_API_KEY; Module 2 sandbox demos will be skipped",
             ),

@@ -61,10 +61,11 @@ def last_message_content(result: Any) -> str:
 
     value = result.value if hasattr(result, "value") else result
     messages = value.get("messages", []) if isinstance(value, dict) else []
-    if not messages:
-        return ""
-    message = messages[-1]
-    return str(getattr(message, "content", message))
+    for message in reversed(messages):
+        content = getattr(message, "content", message)
+        if content:
+            return str(content)
+    return ""
 
 
 def print_messages(result: Any) -> None:
