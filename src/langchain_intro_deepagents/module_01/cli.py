@@ -7,8 +7,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from langchain_intro_deepagents.graphing import module_01_visual, open_visual
+from langchain_intro_deepagents.graphing import open_visual, write_langgraph_png
 from langchain_intro_deepagents.module_01.agents import (
+    create_sql_agent,
     run_basic,
     run_hitl,
     run_hitl_respond,
@@ -30,11 +31,14 @@ def _print_result(value: Any) -> int:
 
 
 def graph(args: argparse.Namespace) -> int:
-    path = module_01_visual(Path.cwd() / "artifacts")
-    print(f"Visual graph written to: {path}")
+    path = write_langgraph_png(
+        create_sql_agent(),
+        Path.cwd() / "artifacts" / "module_01_langgraph.png",
+    )
+    print(f"LangGraph visual written to: {path}")
     if not args.no_open:
         opened = open_visual(path)
-        print("Opened visual graph." if opened else "Could not open visual graph automatically.")
+        print("Opened LangGraph visual." if opened else "Could not open visual automatically.")
     return 0
 
 
@@ -72,7 +76,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    graph_parser = subparsers.add_parser("graph", help="Open Module 1 architecture visual")
+    graph_parser = subparsers.add_parser("graph", help="Open Module 1 LangGraph visual")
     graph_parser.add_argument("--no-open", action="store_true", help="Write SVG without opening it")
     graph_parser.set_defaults(func=graph)
 

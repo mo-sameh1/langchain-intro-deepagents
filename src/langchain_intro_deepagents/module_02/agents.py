@@ -358,25 +358,6 @@ def run_interpreter() -> str:
 
 
 def module_graph() -> str:
-    """Return Mermaid architecture for the Module 2 demo graph."""
+    """Return Mermaid from the Module 2 interpreter agent's compiled LangGraph graph."""
 
-    mermaid = render_graph_mermaid(create_interpreter_agent())
-    if "query_chinook" in mermaid or "eval" in mermaid:
-        return mermaid
-
-    return """flowchart TD
-    user["User task"] --> agent["Deep Agent loop"]
-    agent --> model["Configured chat model: Ollama or Groq"]
-    agent --> state["StateBackend"]
-    agent --> filesystem["FilesystemBackend route: /reference"]
-    agent --> local_shell["LocalShellBackend: local execute tool"]
-    agent --> sandbox["LangSmithSandbox backend"]
-    agent --> eval["QuickJS eval middleware"]
-    eval --> ptc["Programmatic tool calls: query_chinook"]
-    ptc --> sqlite["Chinook SQLite database"]
-    sqlite --> agent
-    filesystem --> agent
-    local_shell --> agent
-    sandbox --> agent
-    agent --> final["Final answer / artifact"]
-"""
+    return render_graph_mermaid(create_interpreter_agent())

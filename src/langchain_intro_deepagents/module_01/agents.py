@@ -366,18 +366,6 @@ def run_hitl_respond(choice: str = "ask for a short extension") -> str:
 
 
 def module_graph() -> str:
-    """Return Mermaid architecture for the Module 1 demo graph."""
+    """Return Mermaid from the Module 1 tool agent's compiled LangGraph graph."""
 
-    mermaid = render_graph_mermaid(create_sql_agent())
-    if "read_sql" in mermaid:
-        return mermaid
-
-    return """flowchart TD
-    user["User question"] --> agent["Deep Agent loop"]
-    agent --> model["Configured chat model: Ollama or Groq"]
-    agent --> tools["Course tools: read_sql, MCP docs, send_email, ask_user"]
-    tools --> agent
-    agent --> memory["Optional MemorySaver checkpointer"]
-    memory --> agent
-    agent --> final["Final answer / interrupt"]
-"""
+    return render_graph_mermaid(create_sql_agent())

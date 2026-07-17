@@ -7,8 +7,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from langchain_intro_deepagents.graphing import module_02_visual, open_visual
+from langchain_intro_deepagents.graphing import open_visual, write_langgraph_png
 from langchain_intro_deepagents.module_02.agents import (
+    create_local_shell_agent,
     run_eval,
     run_filesystem,
     run_interpreter,
@@ -29,11 +30,14 @@ def _print_error(exc: Exception) -> int:
 
 
 def graph(args: argparse.Namespace) -> int:
-    path = module_02_visual(Path.cwd() / "artifacts")
-    print(f"Visual graph written to: {path}")
+    path = write_langgraph_png(
+        create_local_shell_agent(),
+        Path.cwd() / "artifacts" / "module_02_langgraph.png",
+    )
+    print(f"LangGraph visual written to: {path}")
     if not args.no_open:
         opened = open_visual(path)
-        print("Opened visual graph." if opened else "Could not open visual graph automatically.")
+        print("Opened LangGraph visual." if opened else "Could not open visual automatically.")
     return 0
 
 
@@ -84,7 +88,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    graph_parser = subparsers.add_parser("graph", help="Open Module 2 architecture visual")
+    graph_parser = subparsers.add_parser("graph", help="Open Module 2 LangGraph visual")
     graph_parser.add_argument("--no-open", action="store_true", help="Write SVG without opening it")
     graph_parser.set_defaults(func=graph)
     subparsers.add_parser("filesystem", help="Run filesystem backend demo").set_defaults(

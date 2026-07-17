@@ -34,5 +34,6 @@ uv run deepagents-m2 eval
 uv run deepagents-m2 interpreter
 ```
 
-The `graph` commands write SVG files under `artifacts/` and open them with the desktop
-viewer when available. Use `--no-open` to generate the SVG without opening it.
+The `graph` commands render the actual compiled LangGraph graph as PNG files under
+`artifacts/` and open them with the desktop viewer when available. Use `--no-open`
+to generate the PNG without opening it.
