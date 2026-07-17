@@ -22,6 +22,11 @@ def _print_result(value: Any) -> int:
     return 0
 
 
+def _print_error(exc: Exception) -> int:
+    print(f"{type(exc).__name__}: {exc}")
+    return 1
+
+
 def graph(_: argparse.Namespace) -> int:
     print_architecture("Module 2 Deep Agent Environments Architecture", module_graph())
     return 0
@@ -48,11 +53,17 @@ def sales_chart(_: argparse.Namespace) -> int:
 
 
 def eval_demo(_: argparse.Namespace) -> int:
-    return _print_result(run_eval())
+    try:
+        return _print_result(run_eval())
+    except Exception as exc:
+        return _print_error(exc)
 
 
 def interpreter(_: argparse.Namespace) -> int:
-    return _print_result(run_interpreter())
+    try:
+        return _print_result(run_interpreter())
+    except Exception as exc:
+        return _print_error(exc)
 
 
 def build_parser() -> argparse.ArgumentParser:

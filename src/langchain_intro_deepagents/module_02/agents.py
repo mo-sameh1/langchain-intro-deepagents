@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import sqlite3
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 from uuid import uuid4
 
 from deepagents import FilesystemPermission, create_deep_agent
@@ -235,7 +235,7 @@ def create_eval_agent() -> Any:
 
     return create_deep_agent(
         model=get_chat_model(),
-        middleware=[CodeInterpreterMiddleware()],
+        middleware=[cast(Any, CodeInterpreterMiddleware())],
     )
 
 
@@ -284,7 +284,7 @@ def create_interpreter_agent() -> Any:
     return create_deep_agent(
         model=get_chat_model(),
         tools=[query_chinook],
-        middleware=[CodeInterpreterMiddleware(ptc=["query_chinook"])],
+        middleware=[cast(Any, CodeInterpreterMiddleware(ptc=["query_chinook"]))],
         system_prompt=(
             SALES_SYSTEM
             + " The eval tool supports Programmatic Tool Calling: JavaScript running "

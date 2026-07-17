@@ -5,11 +5,13 @@ from __future__ import annotations
 import asyncio
 import json
 import sqlite3
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 from deepagents import create_deep_agent
 from langchain_core.messages import BaseMessage
+from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import tool
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langgraph.checkpoint.memory import MemorySaver
@@ -153,14 +155,16 @@ def run_tools(question: str = "Which five genres have the most tracks?") -> str:
 async def create_mcp_agent() -> Any:
     """Create an agent with the public LangChain docs MCP search tool."""
 
-    client = MultiServerMCPClient(
+    connections = cast(
+        Any,
         {
             "docs-langchain": {
                 "transport": "http",
                 "url": "https://docs.langchain.com/mcp",
             }
-        }
+        },
     )
+    client = MultiServerMCPClient(connections)
     tools = await client.get_tools()
     selected = [tool_ for tool_ in tools if tool_.name == "search_docs_by_lang_chain"]
     if not selected:
@@ -197,8 +201,8 @@ def run_threads() -> dict[str, str]:
         model=get_chat_model(),
         checkpointer=MemorySaver(),
     )
-    thread_a = {"configurable": {"thread_id": "m1-thread-a"}}
-    thread_b = {"configurable": {"thread_id": "m1-thread-b"}}
+    thread_a: RunnableConfig = {"configurable": {"thread_id": "m1-thread-a"}}
+    thread_b: RunnableConfig = {"configurable": {"thread_id": "m1-thread-b"}}
 
     turn_1 = agent.invoke(
         {"messages": [{"role": "user", "content": "Remember that my favorite color is blue."}]},
@@ -242,7 +246,7 @@ def _first_interrupt(result: Any) -> dict[str, Any]:
     return {}
 
 
-def _tool_message_contents(messages: list[BaseMessage]) -> list[str]:
+def _tool_message_contents(messages: Sequence[BaseMessage]) -> list[str]:
     contents: list[str] = []
     for message in messages:
         if getattr(message, "type", "") == "tool":
@@ -263,13 +267,15 @@ def run_hitl(
         interrupt_on={"send_email": True},
         checkpointer=MemorySaver(),
     )
-    config = {"configurable": {"thread_id": "m1-hitl-demo"}}
+    config: RunnableConfig = {"configurable": {"thread_id": "m1-hitl-demo"}}
     result = agent.invoke(
         {
             "messages": [
                 {
                     "role": "user",
-                    "content": "Send an email to jane@example.com saying I will be 10 minutes late.",
+                    "content": (
+                        "Send an email to jane@example.com saying I will be 10 minutes late."
+                    ),
                 }
             ]
         },
@@ -294,7 +300,11 @@ def run_hitl(
         else:
             decisions.append({"type": "reject", "message": "User rejected this email draft."})
 
-    resumed = agent.invoke(Command(resume={"decisions": decisions}), config=config, version="v2")
+    resumed = agent.invoke(
+        cast(Any, Command(resume={"decisions": decisions})),
+        config=config,
+        version="v2",
+    )
     value = resumed.value if hasattr(resumed, "value") else resumed
     messages = value.get("messages", []) if isinstance(value, dict) else []
     tool_contents = _tool_message_contents(messages)
@@ -316,7 +326,7 @@ def run_hitl_respond(choice: str = "ask for a short extension") -> str:
         },
         checkpointer=MemorySaver(),
     )
-    config = {"configurable": {"thread_id": "m1-hitl-respond-demo"}}
+    config: RunnableConfig = {"configurable": {"thread_id": "m1-hitl-respond-demo"}}
     result = agent.invoke(
         {
             "messages": [
@@ -341,7 +351,11 @@ def run_hitl_respond(choice: str = "ask for a short extension") -> str:
                 decisions.append({"type": "respond", "message": choice})
             elif request["name"] == "send_email":
                 decisions.append({"type": "approve"})
-        result = agent.invoke(Command(resume={"decisions": decisions}), config=config, version="v2")
+        result = agent.invoke(
+            cast(Any, Command(resume={"decisions": decisions})),
+            config=config,
+            version="v2",
+        )
 
     value = result.value if hasattr(result, "value") else result
     messages = value.get("messages", []) if isinstance(value, dict) else []
