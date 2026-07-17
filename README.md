@@ -12,6 +12,9 @@ uv run deepagents-check-setup
 ```
 
 Switch providers with `MODEL_PROVIDER=ollama` or `MODEL_PROVIDER=groq`.
+For Groq demos, start from `.env.example`; the recommended demo model is
+`meta-llama/llama-4-scout-17b-16e-instruct`, which keeps the larger Module 4
+and Module 5 tool-calling flows inside typical on-demand limits.
 
 ## Commands
 
