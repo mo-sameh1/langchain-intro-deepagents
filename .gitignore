@@ -9,5 +9,4 @@ __pycache__/
 dist/
 build/
 artifacts/
-module_02/reference/
-module_02/*.png
+/module_02/

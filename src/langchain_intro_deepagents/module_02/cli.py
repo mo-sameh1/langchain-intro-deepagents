@@ -12,6 +12,7 @@ from langchain_intro_deepagents.module_02.agents import (
     run_eval,
     run_filesystem,
     run_interpreter,
+    run_local_shell,
     run_sales_chart,
     run_sandbox,
 )
@@ -42,6 +43,13 @@ def sandbox(_: argparse.Namespace) -> int:
     except RuntimeError as exc:
         print(exc)
         return 1
+
+
+def local_shell(_: argparse.Namespace) -> int:
+    try:
+        return _print_result(run_local_shell())
+    except Exception as exc:
+        return _print_error(exc)
 
 
 def sales_chart(_: argparse.Namespace) -> int:
@@ -77,6 +85,9 @@ def build_parser() -> argparse.ArgumentParser:
         func=filesystem
     )
     subparsers.add_parser("sandbox", help="Run LangSmith sandbox demo").set_defaults(func=sandbox)
+    subparsers.add_parser("local-shell", help="Run LocalShellBackend demo").set_defaults(
+        func=local_shell
+    )
     subparsers.add_parser("sales-chart", help="Run sandbox sales chart demo").set_defaults(
         func=sales_chart
     )

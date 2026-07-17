@@ -27,6 +27,7 @@ uv run deepagents-m1 hitl-respond
 
 uv run deepagents-m2 graph
 uv run deepagents-m2 filesystem
+uv run deepagents-m2 local-shell
 uv run deepagents-m2 sandbox
 uv run deepagents-m2 sales-chart
 uv run deepagents-m2 eval
