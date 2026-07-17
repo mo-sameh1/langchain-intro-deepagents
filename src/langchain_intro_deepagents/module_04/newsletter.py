@@ -24,7 +24,7 @@ TOP_GENRES = ["Rock", "Latin", "Metal", "Alternative & Punk"]
 
 
 @tool
-def internet_search(query: str, max_results: int = 5) -> dict[str, Any]:
+def internet_search(query: str, max_results: int = 2) -> dict[str, Any]:
     """Search the web for recent music news in a genre."""
 
     settings = get_settings()
@@ -84,15 +84,15 @@ How to work:
 3. Only then, from what you found, write one tight newsletter segment.
 
 Return ONLY the finished segment as your reply:
-- A markdown section: a "## <Genre>" heading followed by about 100-150 words.
+- A markdown section: a "## <Genre>" heading followed by about 80-120 words.
 - Lively but factual newsletter tone; name specific artists and releases.
 - Do NOT paste raw search results or link dumps into your reply - those live
   in your research files. Return just the polished segment."""
 
 GENRE_DEMO_PROMPT = GENRE_PROMPT.replace(
     "Run a few searches.",
-    "Run one focused search with max_results=3.",
-).replace("about 100-150 words", "about 70-100 words")
+    "Run one focused search with max_results=2.",
+).replace("about 80-120 words", "about 50-70 words")
 
 research_permissions = [
     FilesystemPermission(operations=["read", "write"], paths=["/research/**"], mode="allow"),

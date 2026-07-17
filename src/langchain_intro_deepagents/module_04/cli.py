@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,6 +17,7 @@ from langchain_intro_deepagents.module_04.agents import (
     run_newsletter,
 )
 from langchain_intro_deepagents.module_04.common import OUTPUT_DIR
+from langchain_intro_deepagents.settings import get_settings
 
 
 def _print_result(value: Any) -> int:
@@ -41,6 +43,10 @@ def graph(args: argparse.Namespace) -> int:
 
 
 def newsletter(args: argparse.Namespace) -> int:
+    if args.groq:
+        os.environ["MODEL_PROVIDER"] = "groq"
+        os.environ["GROQ_MAX_TOKENS"] = str(args.groq_max_tokens)
+        get_settings.cache_clear()
     try:
         return _print_result(run_newsletter(demo=args.demo))
     except Exception as exc:
@@ -91,6 +97,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--demo",
         action="store_true",
         help="Use one genre and shorter research for recording",
+    )
+    newsletter_parser.add_argument(
+        "--groq",
+        action="store_true",
+        help="Run this command with Groq instead of the default provider",
+    )
+    newsletter_parser.add_argument(
+        "--groq-max-tokens",
+        type=int,
+        default=700,
+        help="Per-response Groq output cap when --groq is used",
     )
     newsletter_parser.set_defaults(func=newsletter)
     open_parser = subparsers.add_parser(
