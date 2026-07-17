@@ -24,7 +24,7 @@ def create_local_shell_agent() -> Any:
     backend = LocalShellBackend(
         root_dir=workspace,
         virtual_mode=True,
-        timeout=30,
+        timeout=60,
         max_output_bytes=20_000,
         env={"PATH": "/usr/local/bin:/usr/bin:/bin"},
         inherit_env=False,
